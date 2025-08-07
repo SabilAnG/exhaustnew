@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Harley Landing</title>
+
+  <!-- Tailwind & Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Oswald', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <!-- SwiperJS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+    .animate-marquee {
+      display: inline-block;
+      animation: marquee 20s linear infinite;
+    }
+    @keyframes marquee {
+      from { transform: translateX(100%) }
+      to { transform: translateX(-100%) }
+    }
+  </style>
+</head>
+<body class="font-sans bg-white text-black dark:bg-gray-900 dark:text-white transition-all duration-300">
+
+  <!-- Top Black Menu -->
+  <div class="bg-black text-gray-300 text-sm">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex justify-end items-center space-x-4">
+      <a href="#" class="hover:text-white">Track Order</a>
+      <div id="google_translate_element" class="ml-2"></div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="border-b border-gray-200 dark:border-gray-700 relative z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Moto_Gp_logo.svg" class="h-8 w-auto dark:invert" alt="Logo">
+      </div>
+      <nav class="hidden lg:flex space-x-6 absolute left-1/2 transform -translate-x-1/2 font-heading text-lg">
+        <a href="#" class="hover:text-orange-600">Home</a>
+        <a href="#" class="hover:text-orange-600">Parts</a>
+        <a href="#" class="hover:text-orange-600">Exhaust</a>
+        <a href="#" class="hover:text-orange-600">About</a>
+        <a href="#" class="hover:text-orange-600">Shop</a>
+        <a href="#" class="hover:text-orange-600">Contact</a>
+      </nav>
+      <div class="flex items-center space-x-4">
+        <div class="relative hidden md:block">
+          <input type="text" placeholder="Search..." class="pl-8 pr-3 py-1 rounded bg-gray-100 dark:bg-gray-800 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+          <i class="fas fa-search absolute left-2 top-1.5 text-gray-500 text-sm"></i>
+        </div>
+        <a href="#"><i class="far fa-user text-xl"></i></a>
+        <a href="#"><i class="fas fa-shopping-cart text-xl"></i></a>
+        <button id="menuToggle" class="lg:hidden text-xl"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+    <!-- Sidebar Mobile -->
+    <div id="sidebar" class="fixed top-0 right-0 h-full w-64 bg-white dark:bg-gray-800 shadow-lg transform translate-x-full transition-transform duration-300 ease-in-out z-50">
+      <div class="flex justify-between items-center p-4 border-b dark:border-gray-700">
+        <h2 class="text-lg font-bold">Menu</h2>
+        <button id="closeSidebar"><i class="fas fa-times text-xl"></i></button>
+      </div>
+      <nav class="flex flex-col p-4 space-y-4 font-heading text-lg">
+        <a href="#" class="hover:text-orange-600">Home</a>
+        <a href="#" class="hover:text-orange-600">Parts</a>
+        <a href="#" class="hover:text-orange-600">Exhaust</a>
+        <a href="#" class="hover:text-orange-600">About</a>
+        <a href="#" class="hover:text-orange-600">Shop</a>
+        <a href="#" class="hover:text-orange-600">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Promo Banner -->
+  <div class="relative bg-orange-600 text-white text-sm overflow-hidden">
+    <div class="animate-marquee whitespace-nowrap py-2 font-medium">
+      <span class="mx-4">🔥 5.99% APR for 60 months and $0 Down on select New 2025 Touring Models!</span>
+      <span class="mx-4">🛠️ Free Shipping on orders over $100!</span>
+      <span class="mx-4">🎁 New arrivals for 2025 now available!</span>
+    </div>
+  </div>
+
+  <!-- Hero Slider -->
+  <section class="relative">
+    <div class="swiper myHeroSwiper h-[500px]">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide relative">
+          <img src="https://www.jekillandhyde.com/gfx/motors/harley-davidson/softail%20images/softail-exhaust.jpg" alt="Slide 1" class="w-full h-full object-cover"/>
+          <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-center items-start px-6 md:px-16">
+            <h2 class="text-white uppercase text-sm mb-2 font-semibold">2025 CVO™ Motorcycles</h2>
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white max-w-2xl font-heading">The Best of Everything. Refined for the Road.</h1>
+            <p class="text-white mt-4 max-w-lg">Explore the pinnacle of H-D style and design with our 2025 CVO™ motorcycles.</p>
+            <button class="mt-6 bg-white text-black px-5 py-2 rounded hover:bg-gray-200 font-semibold transition">Explore CVO →</button>
+          </div>
+        </div>
+        <div class="swiper-slide relative">
+          <img src="https://i.ytimg.com/vi/MxOxwHQ3W7o/maxresdefault.jpg" alt="Slide 2" class="w-full h-full object-cover"/>
+          <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-center items-start px-6 md:px-16">
+            <h2 class="text-white uppercase text-sm mb-2 font-semibold">Power & Performance</h2>
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white max-w-2xl font-heading">Ride Beyond Limits</h1>
+            <p class="text-white mt-4 max-w-lg">Experience torque and technology like never before with Harley's latest lineup.</p>
+            <button class="mt-6 bg-white text-black px-5 py-2 rounded hover:bg-gray-200 font-semibold transition">Discover Now →</button>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination !bottom-3"></div>
+    </div>
+  </section>
+
+  <section class="py-12 px-4 bg-white">
+  <!-- Filter Buttons -->
+  <div id="categoryButtons" class="flex flex-wrap gap-2 justify-center mb-6">
+    <button data-category="all" class="filter-btn px-4 py-1 border border-black font-semibold bg-black text-white">All</button>
+    <button data-category="1" class="filter-btn px-4 py-1 border border-gray-300 hover:border-black font-semibold">Cruiser</button>
+    <button data-category="2" class="filter-btn px-4 py-1 border border-gray-300 hover:border-black font-semibold">Trike</button>
+    <button data-category="3" class="filter-btn px-4 py-1 border border-gray-300 hover:border-black font-semibold">Adventure Touring</button>
+    <button data-category="4" class="filter-btn px-4 py-1 border border-gray-300 hover:border-black font-semibold">Sport</button>
+  </div>
+
+  <!-- Product Slider -->
+  <div class="relative">
+    <div class="swiper productSwiper">
+      <div class="swiper-wrapper">
+        <!-- Item -->
+        <div class="swiper-slide" data-category="1">
+          <div class="bg-white dark:bg-gray-800 p-4">
+            <img src="https://www.mundomotero.com/wp-content/uploads/2022/10/harley-davidson-low-rider-s-st-2023.jpg" class="w-full mb-4"/>
+            <h3 class="font-heading font-bold text-sm">ROAD GLIDE ST</h3>
+            <p class="text-xs mb-2">Starting at $44,999</p>
+            <div class="flex gap-1">
+              <div class="w-4 h-4 bg-red-700"></div>
+              <div class="w-4 h-4 bg-black"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Item -->
+        <div class="swiper-slide" data-category="1">
+          <div class="bg-white dark:bg-gray-800 p-4">
+            <img src="https://cdn.room58.com/2023/01/19/8642022dcde92b46bc0516889ba4f0cb_c0c7d47e85477b0f.png" class="w-full mb-4"/>
+            <h3 class="font-heading font-bold text-sm">ROAD GLIDE ST</h3>
+            <p class="text-xs mb-2">Starting at $44,999</p>
+            <div class="flex gap-1">
+              <div class="w-4 h-4 bg-red-700"></div>
+              <div class="w-4 h-4 bg-black"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Item -->
+        <div class="swiper-slide" data-category="2">
+          <div class="bg-white dark:bg-gray-800 p-4">
+            <img src="https://lh3.googleusercontent.com/proxy/8v7Hc3K7JvQxrtSmTCWtEvlu6ZDTSpavD7NaLd6NEmToNrHReFtRIqUp_ISpI2-tDZBSuvft16QR33n6hmrw9JkghEq_YskwuIjQiiuC7kxG1s9fd9u2Hy6kiPTzYv9hidmvNliDlKpur7TBxNobNevJ" class="w-full mb-4"/>
+            <h3 class="font-heading font-bold text-sm">ROAD GLIDE ST</h3>
+            <p class="text-xs mb-2">Starting at $44,999</p>
+            <div class="flex gap-1">
+              <div class="w-4 h-4 bg-red-700"></div>
+              <div class="w-4 h-4 bg-black"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Item -->
+        <div class="swiper-slide" data-category="3">
+          <div class="bg-white dark:bg-gray-800 p-4">
+            <img src="https://www.harley-davidson.com/content/dam/h-d/images/product-images/bikes/motorcycle/2025/2025-breakout/2025-breakout-m55/2025-breakout-m55-motorcycle.jpg" class="w-full mb-4"/>
+            <h3 class="font-heading font-bold text-sm">ROAD GLIDE ST</h3>
+            <p class="text-xs mb-2">Starting at $44,999</p>
+            <div class="flex gap-1">
+              <div class="w-4 h-4 bg-red-700"></div>
+              <div class="w-4 h-4 bg-black"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Item -->
+        <div class="swiper-slide" data-category="4">
+          <div class="bg-white dark:bg-gray-800 p-4">
+            <img src="https://www.harley-davidson.com/content/dam/h-d/images/product-images/bikes/motorcycle/2025/2025-breakout/2025-breakout-m55/2025-breakout-m55-motorcycle.jpg" class="w-full mb-4"/>
+            <h3 class="font-heading font-bold text-sm">ROAD GLIDE ST</h3>
+            <p class="text-xs mb-2">Starting at $44,999</p>
+            <div class="flex gap-1">
+              <div class="w-4 h-4 bg-red-700"></div>
+              <div class="w-4 h-4 bg-black"></div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <!-- Nav Buttons -->
+      <div class="swiper-button-prev !text-black dark:!text-white"></div>
+      <div class="swiper-button-next !text-black dark:!text-white"></div>
+    </div>
+
+    <!-- View All Button -->
+    <div class="text-center mt-6">
+      <a href="#" class="inline-block px-6 py-2 border border-black font-semibold hover:bg-black hover:text-white transition">
+        View All Motorcycles <i class="fas fa-arrow-right ml-2"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="py-12 px-4 bg-white">
+  <h2 class="text-2xl font-heading font-bold uppercase mb-6">Shopping Tools</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    
+    <!-- Card 1 -->
+    <a href="#" class="flex flex-col justify-center items-center bg-black text-white py-12">
+      <i class="fas fa-pen-to-square text-3xl mb-4"></i>
+      <span class="font-semibold">Build Your Own Bike</span>
+    </a>
+    
+    <!-- Card 2 -->
+    <a href="#" class="flex flex-col justify-center items-center bg-black text-white py-12">
+      <i class="fas fa-magnifying-glass text-3xl mb-4"></i>
+      <span class="font-semibold">Browse Inventory</span>
+    </a>
+    
+    <!-- Card 3 -->
+    <a href="#" class="flex flex-col justify-center items-center bg-black text-white py-12">
+      <i class="fas fa-shield-halved text-3xl mb-4"></i>
+      <span class="font-semibold">Offers</span>
+    </a>
+  
+  </div>
+</section>
+
+
+<!-- High Performance Section -->
+<section class="py-12 px-4 bg-white" id="high-performance">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Kolom Kiri: Gambar besar -->
+    <div class="relative group" data-aos="fade-up">
+      <img src="https://duniamotor.com/blog/wp-content/uploads/2020/05/harley_davidson_fat_bob_silencieux_scproject_black_schwarz_noir_pot_echappement_sc-project.jpg" alt="Vance & Hines exhaust on Harley Davidson motorcycle"
+        class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-300">
+      <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-60 p-4 rounded-b-lg">
+        <p class="text-sm text-gray-300">04 August 2025</p>
+        <h3 class="text-2xl font-semibold text-white">High Performance</h3>
+      </div>
+    </div>
+
+    <!-- Kolom Kanan: 2 gambar kecil -->
+    <div class="grid grid-cols-1 gap-6">
+      <!-- Gambar atas -->
+      <div class="relative group" data-aos="fade-up" data-aos-delay="150">
+        <img src="https://www.chopperstyle.sk/resize/e:4d21d/440/440/files/v47.jpg" alt="Custom exhaust system for racing motorcycle"
+          class="w-full h-64 object-cover rounded-lg group-hover:scale-105 transition-transform duration-300">
+        <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-60 p-4 rounded-b-lg">
+          <p class="text-sm text-gray-300">04 August 2025</p>
+          <h3 class="text-xl font-semibold text-white">High Performance</h3>
+        </div>
+      </div>
+
+      <!-- Gambar bawah -->
+      <div class="relative group" data-aos="fade-up" data-aos-delay="300">
+        <img src="https://www.hdforums.com/forum/attachments/softail-models/26569d1234226019-fat-boy-w-v-and-h-big-radius-2-1s-opinions-img_0055.jpg" alt="Motorcycle with Vance & Hines exhaust system"
+          class="w-full h-64 object-cover rounded-lg group-hover:scale-105 transition-transform duration-300">
+        <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-60 p-4 rounded-b-lg">
+          <p class="text-sm text-gray-300">04 August 2025</p>
+          <h3 class="text-xl font-semibold text-white">High Performance</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="px-4 py-12">
+  <h2 class="text-2xl font-heading font-bold uppercase mb-6">Best Sellers</h2>
+  
+  <!-- Swiper Container -->
+  <div class="swiper bestSellerSwiper">
+    <div class="swiper-wrapper">
+      
+      <!-- Slide 1 -->
+      <div class="swiper-slide">
+        <div class="relative group bg-white p-2">
+          <span class="absolute top-2 left-2 z-10 bg-orange-500 text-white text-xs font-semibold px-2 py-0.5">Best Seller</span>
+          <span class="absolute top-8 left-2 z-10 bg-orange-500 text-white text-xs font-semibold px-2 py-0.5">Sale</span>
+          <div class="relative overflow-hidden">
+            <img src="https://ae04.alicdn.com/kf/HTB1YggwdFyZBuNjt_jJq6zDlXXah.jpg" alt="Product 1" class="w-full transition duration-300 group-hover:opacity-0 pointer-events-none">
+            <img src="https://m.media-amazon.com/images/I/41ppXtV1YmL._UF1000,1000_QL80_.jpg" alt="Product 1 Hover" class="absolute inset-0 w-full opacity-0 group-hover:opacity-100 transition duration-300 pointer-events-none">
+          </div>
+          <div class="mt-3">
+            <h3 class="text-sm font-bold uppercase">Women's Willie G Skull Snap Front Long Sleeve Henley</h3>
+            <div class="flex items-center space-x-2 mt-1">
+              <span class="line-through text-gray-500 text-sm">$55.00</span>
+              <span class="text-base">$38.50</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="swiper-slide">
+        <div class="relative group bg-white p-2">
+          <span class="absolute top-2 left-2 z-10 bg-orange-500 text-white text-xs font-semibold px-2 py-0.5">Best Seller</span>
+          <div class="relative overflow-hidden">
+            <img src="https://www.bikermarket.it/pimages/Scarichi-Vance-Hines-Shortshots-nero-opaco-per-Harley-Davidson-X-extra-big-6874-935.jpg" alt="Product 2" class="w-full transition duration-300 group-hover:opacity-0 pointer-events-none">
+            <img src="https://www.wildbike.it/catalogo/36172-home_default/pots-d-echappements-vance-hines-shortshots-noir-harley-davidson-xl-sportster-2014-21.jpg" alt="Product 2 Hover" class="absolute inset-0 w-full opacity-0 group-hover:opacity-100 transition duration-300 pointer-events-none">
+          </div>
+          <div class="mt-3">
+            <h3 class="text-sm font-bold uppercase">Men’s Hooded Willie G Skull Sweatshirt</h3>
+            <div class="text-base">$90.00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="swiper-slide">
+        <div class="relative group bg-white p-2">
+          <span class="absolute top-2 left-2 z-10 bg-orange-500 text-white text-xs font-semibold px-2 py-0.5">New Arrival</span>
+          <div class="relative overflow-hidden">
+            <img src="https://ae01.alicdn.com/kf/Sc15e6d35fedc48e78035227b01a22ba0D.jpg" alt="Product 3" class="w-full transition duration-300 group-hover:opacity-0 pointer-events-none">
+            <img src="https://m.media-amazon.com/images/I/61jR94GmhOL.jpg" alt="Product 3 Hover" class="absolute inset-0 w-full opacity-0 group-hover:opacity-100 transition duration-300 pointer-events-none">
+          </div>
+          <div class="mt-3">
+            <h3 class="text-sm font-bold uppercase">Men’s Evo Lightning Muscle Tee</h3>
+            <div class="text-base">$35.00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="swiper-slide">
+        <div class="relative group bg-white p-2">
+          <span class="absolute top-2 left-2 z-10 bg-orange-500 text-white text-xs font-semibold px-2 py-0.5">New Arrival</span>
+          <div class="relative overflow-hidden">
+            <img src="https://ae01.alicdn.com/kf/Sc15e6d35fedc48e78035227b01a22ba0D.jpg" alt="Product 3" class="w-full transition duration-300 group-hover:opacity-0 pointer-events-none">
+            <img src="https://m.media-amazon.com/images/I/61jR94GmhOL.jpg" alt="Product 3 Hover" class="absolute inset-0 w-full opacity-0 group-hover:opacity-100 transition duration-300 pointer-events-none">
+          </div>
+          <div class="mt-3">
+            <h3 class="text-sm font-bold uppercase">Men’s Evo Lightning Muscle Tee</h3>
+            <div class="text-base">$35.00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="swiper-slide">
+        <div class="relative group bg-white p-2">
+          <span class="absolute top-2 left-2 z-10 bg-orange-500 text-white text-xs font-semibold px-2 py-0.5">New Arrival</span>
+          <div class="relative overflow-hidden">
+            <img src="https://ae01.alicdn.com/kf/Sc15e6d35fedc48e78035227b01a22ba0D.jpg" alt="Product 3" class="w-full transition duration-300 group-hover:opacity-0 pointer-events-none">
+            <img src="https://m.media-amazon.com/images/I/61jR94GmhOL.jpg" alt="Product 3 Hover" class="absolute inset-0 w-full opacity-0 group-hover:opacity-100 transition duration-300 pointer-events-none">
+          </div>
+          <div class="mt-3">
+            <h3 class="text-sm font-bold uppercase">Men’s Evo Lightning Muscle Tee</h3>
+            <div class="text-base">$35.00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="swiper-slide">
+        <div class="relative group bg-white p-2">
+          <span class="absolute top-2 left-2 z-10 bg-orange-500 text-white text-xs font-semibold px-2 py-0.5">New Arrival</span>
+          <div class="relative overflow-hidden">
+            <img src="https://ae01.alicdn.com/kf/Sc15e6d35fedc48e78035227b01a22ba0D.jpg" alt="Product 3" class="w-full transition duration-300 group-hover:opacity-0 pointer-events-none">
+            <img src="https://m.media-amazon.com/images/I/61jR94GmhOL.jpg" alt="Product 3 Hover" class="absolute inset-0 w-full opacity-0 group-hover:opacity-100 transition duration-300 pointer-events-none">
+          </div>
+          <div class="mt-3">
+            <h3 class="text-sm font-bold uppercase">Men’s Evo Lightning Muscle Tee</h3>
+            <div class="text-base">$35.00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="relative w-full h-[50vh] bg-cover bg-center" style="background-image: url('https://cdn1-production-images-kly.akamaized.net/oXQ4LGm2ztSm0PjPCesUSBqNBcI=/1200x675/smart/filters:quality(75):strip_icc():format(jpeg)/kly-media-production/medias/3803337/original/030777400_1640666827-0000014216.jpg');">
+  <!-- Overlay hitam transparan -->
+  <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+
+  <!-- Konten di tengah -->
+  <div class="relative z-10 flex flex-col items-center justify-center h-full text-center text-white px-4">
+    <h2 class="text-2xl md:text-4xl font-bold uppercase mb-2 tracking-wide">
+      Vance & Hines Racing
+    </h2>
+    <p class="text-xs md:text-base mb-4 tracking-widest">
+      Est. 2025 - Indonesia, Asia Tenggara
+    </p>
+    <a href="about.html" class="px-5 py-1.5 border-2 border-white text-white rounded-full uppercase text-xs hover:bg-white hover:text-black transition-all duration-300">
+      Take a Tour
+    </a>
+  </div>
+</section>
+
+<footer class="bg-black text-white px-6 md:px-12 py-10">
+  <!-- Grid Atas -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+
+    <!-- Kolom 1: Subscribe + Sosial Media -->
+    <div>
+      <h3 class="text-lg font-bold mb-4">Subscribe</h3>
+      <form class="flex items-center border border-gray-600 rounded overflow-hidden mb-4">
+        <input type="email" placeholder="Your email" class="bg-black text-white px-3 py-2 w-full outline-none" required />
+        <button type="submit" class="bg-red-600 px-4 py-2 text-white hover:bg-red-700">
+          Subscribe
+        </button>
+      </form>
+      <div class="flex gap-4 text-xl">
+        <a href="#" class="hover:text-red-500" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="hover:text-red-500" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="hover:text-red-500" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="hover:text-red-500" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <!-- Kolom 2: Products -->
+    <div>
+      <h3 class="text-lg font-bold mb-4">Products</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#products" class="hover:text-red-500">Exhaust Systems</a></li>
+        <li><a href="#products" class="hover:text-red-500">Fuel Systems</a></li>
+        <li><a href="#products" class="hover:text-red-500">Air Intakes</a></li>
+        <li><a href="#products" class="hover:text-red-500">Accessories</a></li>
+      </ul>
+    </div>
+
+    <!-- Kolom 3: Connect -->
+    <div>
+      <h3 class="text-lg font-bold mb-4">Connect</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-red-500">Contact Us</a></li>
+        <li><a href="#" class="hover:text-red-500">Support</a></li>
+        <li><a href="#" class="hover:text-red-500">Dealer Locator</a></li>
+        <li><a href="#" class="hover:text-red-500">FAQs</a></li>
+      </ul>
+    </div>
+
+    <!-- Kolom 4: Company -->
+    <div>
+      <h3 class="text-lg font-bold mb-4">Company</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="about.html" class="hover:text-red-500">About Us</a></li>
+        <li><a href="#" class="hover:text-red-500">Careers</a></li>
+        <li><a href="#" class="hover:text-red-500">Terms & Conditions</a></li>
+        <li><a href="#" class="hover:text-red-500">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bawah: Copyright -->
+  <div class="border-t border-gray-700 pt-6 text-sm flex flex-col md:flex-row items-center justify-between gap-4">
+    <p>© <span id="currentYear"></span> Vance & Hines. All rights reserved.</p>
+    <div class="flex items-center gap-4">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" class="h-5 object-contain" loading="lazy" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="MasterCard" class="h-5 object-contain" loading="lazy" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" class="h-5 object-contain" loading="lazy" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Bitcoin.svg" alt="Crypto" class="h-5 object-contain" loading="lazy" />
+    </div>
+  </div>
+</footer>
+
+
+
+  <!-- Google Translate -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({pageLanguage: 'id'}, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    const heroSwiper = new Swiper(".myHeroSwiper", {
+      loop: true,
+      effect: "fade",
+      autoplay: { delay: 5000 },
+      pagination: { el: ".swiper-pagination", clickable: true },
+    });
+    const productSwiper = new Swiper(".productSwiper", {
+      slidesPerView: 1,
+      spaceBetween: 20,
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+      breakpoints: {
+        640: { slidesPerView: 2 },
+        1024: { slidesPerView: 3 },
+        1280: { slidesPerView: 4 },
+      },
+    });
+
+    const bestSellerSwiper = new Swiper(".bestSellerSwiper", {
+    slidesPerView: 1.2,
+    spaceBetween: 16,
+    breakpoints: {
+      640: { slidesPerView: 2.5 },
+      1024: { slidesPerView: 4 },
+    },
+    freeMode: true,
+  });
+
+    // Filter buttons
+    document.querySelectorAll("#categoryButtons .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const category = btn.dataset.category;
+        productSwiper.slides.forEach(slide => {
+          slide.style.display = (category === "all" || slide.dataset.category === category) ? "block" : "none";
+        });
+        productSwiper.update();
+        document.querySelectorAll("#categoryButtons .filter-btn").forEach(b => b.classList.remove("bg-black", "text-white"));
+        btn.classList.add("bg-black", "text-white");
+      });
+    });
+
+    // Sidebar
+    document.getElementById("menuToggle").onclick = () => {
+      document.getElementById("sidebar").classList.remove("translate-x-full");
+    };
+    document.getElementById("closeSidebar").onclick = () => {
+      document.getElementById("sidebar").classList.add("translate-x-full");
+    };
+  </script>
+</body>
+</html>
